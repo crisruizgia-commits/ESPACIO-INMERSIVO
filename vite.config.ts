@@ -19,4 +19,11 @@ export default defineConfig({
     server: {
     allowedHosts: true, entry: "server" },
   },
+  // Force the Nitro build step to target Vercel's Functions runtime. Without an
+  // explicit preset, this package only runs Nitro inside the Vibe sandbox (defaulting
+  // to Cloudflare there) and skips it entirely otherwise, leaving no serverless
+  // entry for SSR on a standalone Vercel deployment (404s on every route).
+  nitro: {
+    preset: "vercel",
+  },
 });
